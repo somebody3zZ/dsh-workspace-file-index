@@ -36,7 +36,8 @@ window.__ModuleLoader__.load({
       other: 'This item cannot be previewed.',
       openFailed: 'Could not open this file in the preview.',
       openTimeout: 'The conversation did not become ready for the preview.',
-      hint: 'Select a file to open it in the existing right-side preview. The tree is read-only.',
+      hint: 'Select a file to open it in the right-side preview; double-click a file to close its preview. The tree is read-only.',
+      closeFailed: 'Could not close this preview.',
     }
 
     const ZH = {
@@ -57,7 +58,8 @@ window.__ModuleLoader__.load({
       other: '此项目无法预览。',
       openFailed: '无法在预览中打开此文件。',
       openTimeout: '对话尚未准备好显示预览。',
-      hint: '选择文件会在现有右侧预览中打开。此文件树为只读。',
+      hint: '单击文件会在右侧预览中打开；双击文件可关闭它的预览。此文件树为只读。',
+      closeFailed: '无法关闭此预览。',
     }
 
     const EMPTY_STRING_LIST = Object.freeze([])
@@ -1006,6 +1008,24 @@ window.__ModuleLoader__.load({
         }
       }
 
+      async function closeFile(path) {
+        if (target === null || sessionId === undefined || rootKey === '') return
+        if (openingRef.current === path) {
+          await waitUntil(() => openingRef.current !== path, 2000)
+        }
+        if (ctx.sidebarRight.mounted.getSnapshot() !== sessionId) return
+        try {
+          const address = sessionFileAddress(sessionId, path)
+          const tabs = ctx.sidebarRight.openTabs.getSnapshot()
+            .filter(tab => tab.sessionId === sessionId && tab.contentId === address)
+          for (const tab of tabs) ctx.sidebarRight.close(tab.tabId)
+          setOpenFailure(null)
+        } catch (error) {
+          const detail = errorMessage(error)
+          setOpenFailure(t('closeFailed') + (detail === '' ? '' : ' ' + detail))
+        }
+      }
+
       function handleTreeKeyDown(event) {
         const tree = treeRef.current
         if (tree === null) return
@@ -1159,7 +1179,14 @@ window.__ModuleLoader__.load({
               'data-wfi-kind': 'file',
               'aria-busy': opening ? true : undefined,
               style: indentStyle,
-              onClick: () => { void openFile(entryPath) },
+              onClick: event => {
+                if (event.detail <= 1) void openFile(entryPath)
+              },
+              onDoubleClick: event => {
+                event.preventDefault()
+                event.stopPropagation()
+                void closeFile(entryPath)
+              },
               onFocus: () => { setTabStop(entryPath) },
             },
             h('span', { className: 'dsh-wfi-chevron-spacer', 'aria-hidden': true }),

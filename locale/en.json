@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace file index",
+    "description": "Embeds a read-only VS Code-style file tree directly below the left sidebar's Workspace list. Folders expand and collapse in place, selecting a file opens it in the existing right-side preview, and each workspace remembers its expanded folders; switching workspaces reloads the tree. It offers no create, rename, delete, drag, or edit actions and lists directories only through DSH's workspace file service. Disabling or uninstalling it removes the tree while leaving existing preview tabs open."
+  }
+}

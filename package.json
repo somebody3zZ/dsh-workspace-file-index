@@ -1,0 +1,60 @@
+{
+  "name": "dsh-plugin-workspace-file-index",
+  "version": "1.0.0",
+  "description": "Embeds a read-only VS Code-style workspace file tree below the left Workspace list and previews selected files in the existing right sidebar.",
+  "type": "module",
+  "author": "somebody3zZ",
+  "license": "MIT",
+  "homepage": "https://github.com/somebody3zZ/dsh-workspace-file-index#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/somebody3zZ/dsh-workspace-file-index.git"
+  },
+  "bugs": {
+    "url": "https://github.com/somebody3zZ/dsh-workspace-file-index/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "file-explorer",
+    "file-tree",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-api-workspace-files"
+      ]
+    }
+  }
+}

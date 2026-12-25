@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "en": "somebody3zZ DSH plugins",
+    "zh": "somebody3zZ 的 Harness 插件"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-workspace-file-index",
+      "title": {
+        "en": "Workspace file index",
+        "zh": "工作区文件索引"
+      },
+      "description": {
+        "en": "Embeds a read-only VS Code-style workspace file tree below the left Workspace list and opens selected files in the right-side preview.",
+        "zh": "在左侧「工作区」列表下方直接内嵌 VS Code 式只读文件树，点击文件会在右侧预览中打开；按工作区记住展开状态，自动适配浅色与深色主题。"
+      },
+      "icon": "icon.svg",
+      "author": "somebody3zZ",
+      "homepage": "https://github.com/somebody3zZ/dsh-workspace-file-index#readme",
+      "repository": {
+        "url": "https://github.com/somebody3zZ/dsh-workspace-file-index"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798221925,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/somebody3zZ/dsh-workspace-file-index",
+            "commit": "7a798d0801d3e0537dcf2b1a7c85d3b92000093a"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}
